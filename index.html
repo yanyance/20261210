@@ -1,1 +1,456 @@
-good morning!!
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自我介紹 | 許秀燕</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --card: rgba(255, 255, 255, 0.78);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --border: rgba(255, 255, 255, 0.6);
+      --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.14), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(99, 102, 241, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 60px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0 20px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 28px 0 16px;
+    }
+
+    .hero-card,
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary-dark);
+      border: 1px solid rgba(79, 70, 229, 0.18);
+    }
+
+    .profile {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(79, 70, 229, 0.95), rgba(99, 102, 241, 0.55)),
+        #ddd;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 3.2rem;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.18);
+    }
+
+    .profile h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .profile p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .section-card {
+      padding: 26px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 5px rgba(79, 70, 229, 0.12);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .contact-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 0 0;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links a {
+        margin-left: 0;
+        margin-right: 14px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">My Profile</div>
+      <nav class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#experience">經歷</a>
+        <a href="#skills">技能</a>
+        <a href="#contact">聯絡方式</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="badge">✨ 自我介紹網站</div>
+        <h1>你好，我是<br />許秀燕</h1>
+        <p class="lead">
+          我是畢業於國立嘉義大學森林暨自然資源學系的學生，平常喜歡學習新事物，也很喜歡和人互動。
+          在學期間曾參與研究計畫與行政相關工作，累積了計畫執行、資料整理與文書處理的經驗。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about">了解更多</a>
+          <a class="btn btn-secondary" href="#contact">聯絡我</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>細心</strong>
+            <span>重視細節與流程</span>
+          </div>
+          <div class="stat">
+            <strong>負責</strong>
+            <span>能按時完成工作</span>
+          </div>
+          <div class="stat">
+            <strong>學習力</strong>
+            <span>願意持續進步</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card profile">
+        <div class="avatar">HS</div>
+        <h2>許秀燕</h2>
+        <p>行政工作｜文書處理｜計畫協助</p>
+        <p>喜歡穩定、清楚、有條理的工作方式。</p>
+      </aside>
+    </section>
+
+    <section class="grid" id="about">
+      <div class="section-card">
+        <h2 class="section-title">關於我</h2>
+        <p>
+          我個性認真、有責任感，也喜歡把事情整理得清楚明白。
+          在學校與工作經驗中，曾接觸計畫執行、核銷、報告整理等內容，
+          因此對行政與文書類工作有一定熟悉度。
+        </p>
+        <p>
+          除了工作能力，我也很重視溝通與合作，希望在團隊中成為可靠、好配合的成員。
+        </p>
+      </div>
+
+      <div class="section-card" id="skills">
+        <h2 class="section-title">我的特質</h2>
+        <div class="tag-list">
+          <div class="tag">細心</div>
+          <div class="tag">耐心</div>
+          <div class="tag">文書整理</div>
+          <div class="tag">資料彙整</div>
+          <div class="tag">計畫執行</div>
+          <div class="tag">行政協助</div>
+          <div class="tag">溝通協調</div>
+          <div class="tag">負責任</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="experience">
+      <div class="section-card">
+        <h2 class="section-title">學經歷</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>國立嘉義大學｜森林暨自然資源學系</h3>
+            <p>學習自然資源、環境與相關專業知識。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>研究計畫與行政協助</h3>
+            <p>參與計畫內容擬定、執行、核銷與報告整理。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>目前工作經驗</h3>
+            <p>持續累積行政助理相關能力，熟悉日常工作流程。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card" id="contact">
+        <h2 class="section-title">聯絡方式</h2>
+        <div class="contact">
+          <div class="contact-card">
+            <span>電子郵件</span>
+            <strong>yourmail@example.com</strong>
+          </div>
+          <div class="contact-card">
+            <span>電話</span>
+            <strong>請自行填入</strong>
+          </div>
+          <div class="contact-card">
+            <span>居住地</span>
+            <strong>台灣</strong>
+          </div>
+          <div class="contact-card">
+            <span>目標</span>
+            <strong>持續成長與進步</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2026 許秀燕｜Personal Portfolio
+    </div>
+  </div>
+</body>
+</html>
